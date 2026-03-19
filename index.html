@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Election Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #00796b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background-color: #004d40;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    section {
+      padding: 20px;
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+    form {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+    }
+    footer {
+      background-color: #004d40;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Student Election Portal</h1>
+    <p>Vote for a Better Future!</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('register')">Register Candidate</a>
+    <a href="#" onclick="showSection('vote')">Cast Vote</a>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="active">
+    <h2>Welcome to the Student Election Portal</h2>
+    <p>This platform allows students to participate in campus elections transparently and securely.</p>
+  </section>
+
+  <!-- Candidate Registration Section -->
+  <section id="register">
+    <h2>Candidate Registration</h2>
+    <form>
+      <label for="name">Candidate Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="dept">Department:</label>
+      <input type="text" id="dept" name="dept" required>
+
+      <label for="year">Year of Study:</label>
+      <select id="year" name="year" required>
+        <option value="">Select Year</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+      </select>
+
+      <label for="symbol">Election Symbol:</label>
+      <input type="text" id="symbol" name="symbol" required>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+  </section>
+
+  <!-- Vote Casting Section -->
+  <section id="vote">
+    <h2>Cast Your Vote</h2>
+    <form>
+      <label for="studentname">Your Name:</label>
+      <input type="text" id="studentname" name="studentname" required>
+
+      <label for="votecandidate">Select Candidate:</label>
+      <select id="votecandidate" name="votecandidate" required>
+        <option value="">-- Select --</option>
+        <option>Candidate A</option>
+        <option>Candidate B</option>
+        <option>Candidate C</option>
+      </select>
+
+      <button type="submit">Vote Now</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Student Election Portal | Designed by Maghalaxmi V
+  </footer>
+
+  <script>
+    function showSection(id) {
+      const sections = document.querySelectorAll("section");
+      sections.forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
